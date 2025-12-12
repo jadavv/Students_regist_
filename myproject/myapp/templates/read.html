@@ -1,0 +1,98 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Students List</title>
+
+<style>
+  body {
+    background: #EEF2F7;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    width: 95%;
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid #D0D7DE;
+    padding: 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #4A90E2;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #F8FAFC;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-update { background: #3498DB; }
+  .btn-delete { background: #E74C3C; }
+
+  .btn-update:hover { background: #217DBB; }
+  .btn-delete:hover { background: #C0392B; }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2 style="text-align:center; color:#34495e;">Student Records</h2>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Education</th>
+      <th>Technology</th>
+      <th>Address</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for s in data %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.mobile }}</td>
+      <td>{{ s.education }}</td>
+      <td>{{ s.technology }}</td>
+      <td>{{ s.address }}</td>
+      <td>
+
+        <a href="/update/{{ s.id }}/" class="btn btn-update">Update</a>
+        <a href="/delete/{{ s.id }}/" class="btn btn-delete" onclick="return confirm('Delete this record?');">Delete</a>
+      </td>
+    </tr>
+
+
+    {% endfor %}
+</table>
+<br>
+<br>
+<br>
+<a href="{% url 'student_form' %}" class="btn btn-update">New Data Create</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            background: #E3F2FD;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 25px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #0D47A1;
+        }
+        label {
+            font-weight: bold;
+            color: #0D47A1;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #64B5F6;
+            border-radius: 5px;
+            margin-top: 5px;
+            margin-bottom: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0D47A1;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1565C0;
+        }
+
+        .msg {
+            text-align: center;
+            color: green;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Registration Form</h2>
+
+    {% if message %}
+        <p class="msg">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" name="mobile" required>
+
+        <label>Education</label>
+        <input type="text" name="education" required>
+
+         <label>Select Technology</label>
+        <select name="technology" required>
+            <option value="">-- Select Technology --</option>
+            <option value="python">Python</option>
+            <option value="django">Django</option>
+            <option value="javascript">JavaScript</option>
+            <option value="react">React</option>
+        </select>
+
+        <label>Address</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- FIXED READ BUTTON -->
+    <a href="{% url 'read' %}"
+       style="
+          display:block;
+          text-align:center;
+          background:#1565c0;
+          padding:12px;
+          color:white;
+          text-decoration:none;
+          font-size:16px;
+          border-radius:8px;
+          margin-top:10px;">
+        View Records
+    </a>
+
+</div>
+
+</body>
+</html>

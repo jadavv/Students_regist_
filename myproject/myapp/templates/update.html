@@ -1,0 +1,92 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Student</title>
+
+<style>
+  body {
+    background: #EEF2F7;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    width: 95%;
+    max-width: 700px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  .btn-submit {
+    background: #3498DB;
+    padding: 12px;
+    color: white;
+    border: none;
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .btn-submit:hover {
+    background: #217DBB;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2 style="text-align:center;">Update Student</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <label>Full Name</label>
+    <input type="text" name="name" value="{{ student.name }}" required>
+
+    <label>Mobile Number</label>
+    <input type="text" name="mobile" value="{{ student.mobile }}" required>
+
+    <label>Education</label>
+    <select name="education" required>
+      <option value="High School" {% if student.education == "High School" %}selected{% endif %}>High School</option>
+      <option value="Diploma" {% if student.education == "Diploma" %}selected{% endif %}>Diploma</option>
+      <option value="Bachelor" {% if student.education == "Bachelor" %}selected{% endif %}>Bachelor</option>
+      <option value="Master" {% if student.education == "Master" %}selected{% endif %}>Master</option>
+      <option value="PhD" {% if student.education == "PhD" %}selected{% endif %}>PhD</option>
+    </select>
+
+    <label>Select Technology</label>
+    <select name="technology" multiple size="5">
+      <option value="Python" {% if "Python" in tech_list %}selected{% endif %}>Python</option>
+      <option value="JavaScript" {% if "JavaScript" in tech_list %}selected{% endif %}>JavaScript</option>
+      <option value="Django" {% if "Django" in tech_list %}selected{% endif %}>Django</option>
+      <option value="React" {% if "React" in tech_list %}selected{% endif %}>React</option>
+      <option value="Java" {% if "Java" in tech_list %}selected{% endif %}>Java</option>
+    </select>
+
+    <label>Address</label>
+    <textarea name="address">{{ student.address }}</textarea>
+
+    <button type="submit" class="btn-submit">Update</button>
+  </form>
+
+</div>
+</body>
+</html>
